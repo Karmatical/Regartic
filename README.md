@@ -1,6 +1,4 @@
-# ReGartic LAN
-
-![ReGartic logo](assets/logo.jpg)
+# ReGartic
 
 A browser-based draw-and-guess game for your local network, built with Rust, WebAssembly and axum. One machine hosts the server; everyone else joins from a browser on the same LAN or VPN.
 
