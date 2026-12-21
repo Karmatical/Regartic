@@ -500,7 +500,7 @@ fn connect() {
             });
             redraw();
             render_all();
-            append_log(&LogKind::Info, "Desconectado. Reconectando...");
+            append_log(&LogKind::Info, "status.reconnecting", &[]);
             schedule_reconnect();
         });
         ws.set_onclose(Some(onclose.as_ref().unchecked_ref()));
@@ -1871,6 +1871,24 @@ fn setup_nav() {
     }
 }
 
+fn setup_lang() {
+    if let Some(sel) = get("lang-select").and_then(|e| e.dyn_into::<web_sys::HtmlSelectElement>().ok()) {
+        sel.set_value(&i18n::get_lang());
+        let cb = Closure::<dyn FnMut(web_sys::Event)>::new(move |_e| {
+            if let Some(sel) = get("lang-select").and_then(|e| e.dyn_into::<web_sys::HtmlSelectElement>().ok()) {
+                let lang = sel.value();
+                i18n::set_lang(&lang);
+                if let Some(storage) = win().local_storage().ok().flatten() {
+                    let _ = storage.set_item("lang", &lang);
+                }
+                render_all();
+            }
+        });
+        let _ = sel.add_event_listener_with_callback("change", cb.as_ref().unchecked_ref());
+        cb.forget();
+    }
+}
+
 fn gather_config() -> RoomConfig {
     let auto = get("config-mode").and_then(|e| e.dyn_into::<HtmlSelectElement>().ok()).map(|s| s.value() == "auto").unwrap_or(false);
     let matches: u32 = get("config-matches").and_then(|e| e.dyn_into::<HtmlInputElement>().ok()).and_then(|i| i.value().parse().ok()).unwrap_or(0);
@@ -2244,6 +2262,12 @@ fn setup_join() {
 pub fn start() -> Result<(), JsValue> {
     console_error_panic_hook::set_once();
 
+    if let Some(storage) = win().local_storage().ok().flatten() {
+        if let Ok(Some(lang)) = storage.get_item("lang") {
+            i18n::set_lang(&lang);
+        }
+    }
+
     if let Some(canvas) = get("board").and_then(|e| e.dyn_into::<HtmlCanvasElement>().ok()) {
         if let Ok(Some(ctx)) = canvas.get_context("2d") {
             if let Ok(ctx) = ctx.dyn_into::<CanvasRenderingContext2d>() {
@@ -2261,6 +2285,7 @@ pub fn start() -> Result<(), JsValue> {
     setup_canvas_events();
     setup_buttons();
     setup_nav();
+    setup_lang();
     setup_join();
     setup_config();
     setup_drawings_delegation();

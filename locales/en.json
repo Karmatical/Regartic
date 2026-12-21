@@ -7,6 +7,7 @@
   "status.connecting": "Connecting...",
   "status.connection_failed": "Connection failed",
   "status.connected": "Connected",
+  "status.reconnecting": "Disconnected. Reconnecting...",
   "players.waiting": "Waiting for players...",
   "round.waiting": "Waiting",
   "round.waiting_players": "Waiting for players",
