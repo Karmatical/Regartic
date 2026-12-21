@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReGartic LAN</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="tex-0">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="logo">ReGartic</div>
+            <nav class="topnav">
+                <a class="active" data-page="game" href="#">Jogo</a>
+                <a data-page="drawings" href="#">Desenhos</a>
+                <a data-page="about" href="#">Sobre</a>
+                <a data-page="config" href="#" id="nav-config" style="display:none;">Configurações</a>
+            </nav>
+            <div class="top-right">
+                <span id="status" class="status offline"><span class="dot"></span><span id="status-text">Conectando...</span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="page">
+        <div id="page-game">
+        <main class="window">
+            <section class="col-players panel">
+                <ul id="players" class="players"></ul>
+            </section>
+
+            <section class="col-center">
+                <div class="board-wrap panel">
+                    <canvas id="board" width="640" height="400"></canvas>
+                    <div id="overlay" class="overlay"></div>
+                </div>
+                <div class="bottom">
+                    <div class="pane log-pane panel">
+                        <div id="log" class="scroll"></div>
+                    </div>
+                    <div class="pane chat-pane panel">
+                        <div id="chat" class="scroll"></div>
+                    </div>
+                    <div class="input-cell guess-cell">
+                        <input id="guess-input" type="text" placeholder="Aguarde..." disabled />
+                    </div>
+                    <div class="input-cell chat-cell">
+                        <input id="chat-input" type="text" placeholder="Converse aqui..." />
+                    </div>
+                </div>
+            </section>
+
+            <aside class="col-side panel">
+                <button id="btn-leave" class="btn-main">Sair <span class="x">×</span></button>
+                <div class="mini-row">
+                    <button id="btn-sound" title="Som">🔊</button>
+                    <button id="btn-refresh" title="Atualizar">↻</button>
+                    <button id="btn-info" title="Informações">!</button>
+                </div>
+                <div class="side-block">
+                    <div id="round-text" class="round-text">Aguardando</div>
+                    <div class="timer"><div id="timer-fill" class="timer-fill"></div></div>
+                    <div id="hint-text" class="hint-text">DICA: —</div>
+                </div>
+                <div class="side-buttons">
+                    <button id="btn-pular" class="btn-small hidden">Pular</button>
+                    <button id="btn-start" class="btn-small" disabled>Iniciar jogo</button>
+                    <button id="btn-rules" class="btn-small">Regras do Jogo</button>
+
+                </div>
+                <section id="tools-col" class="tools-float panel">
+                    <div class="tools-title">Ferramentas</div>
+                    <div class="tools-grid">
+                        <button id="tool-pencil" class="tool-btn active" title="Lápis"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                        <button id="tool-eraser" class="tool-btn" title="Borracha"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16l10-10 7 7-3.5 3.5"/><path d="M6 17l-3 3"/></svg></button>
+                        <button id="tool-line" class="tool-btn" title="Linha"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/></svg></button>
+                        <button id="tool-rect" class="tool-btn" title="Retângulo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+                        <button id="tool-ellipse" class="tool-btn" title="Elipse"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg></button>
+                        <button id="tool-clear" class="tool-btn" title="Limpar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                    </div>
+                    <div id="color-palette" class="color-palette"></div>
+                    <div class="slider-row">
+                        <label>Tamanho:</label>
+                        <input id="size-slider" type="range" min="2" max="24" value="6" />
+                    </div>
+                </section>
+                <div class="themes" id="themes">
+                    <div class="themes-title">Temas de fundo:</div>
+                    <div class="themes-label">Cor:</div>
+                    <div id="theme-colors" class="swatches"></div>
+                    <div class="themes-label">Textura:</div>
+                    <div id="theme-textures" class="swatches"></div>
+                </div>
+            </aside>
+        </main>
+        </div>
+
+        <div id="page-drawings" class="page-drawings" style="display:none;">
+            <div class="panel" style="padding:10px;">
+                <h2 style="margin:0 0 8px;color:#1f3a6b;">Desenhos da sessão</h2>
+                <div id="drawings-grid" class="drawings-grid"></div>
+            </div>
+        </div>
+
+        <div id="page-about" class="page-about" style="display:none;">
+            <div class="panel" style="padding:10px;">
+                <div id="about-body"></div>
+            </div>
+        </div>
+
+        <div id="page-config" class="page-config" style="display:none;">
+            <div class="panel" style="padding:12px; display:flex; flex-direction:column; gap:10px;">
+                <h2 style="margin:0;color:#1f3a6b;">Configurações da partida</h2>
+                <div class="config-row" style="display:flex; align-items:center; gap:8px;">
+                    <label for="config-mode">Modo de palavras:</label>
+                    <select id="config-mode" style="padding:4px;">
+                        <option value="manual">Manual (escolher)</option>
+                        <option value="auto">Automático (aleatório)</option>
+                    </select>
+                </div>
+                <div class="config-row" style="display:flex; align-items:center; gap:8px;">
+                    <label>Partidas antes do fim (0=ilimitado):</label>
+                    <input id="config-matches" type="number" min="0" max="100" value="0" style="width:60px;" />
+                </div>
+                <div class="config-row" style="display:flex; align-items:center; gap:8px;">
+                    <label>Senha da sala (2-16 alfanum):</label>
+                    <input id="config-password" type="text" maxlength="16" placeholder="opcional" />
+                </div>
+                <div class="config-row" style="display:flex; align-items:center; gap:8px;">
+                    <label><input id="config-show-other" type="checkbox" /> Mostrar desenhos de outras sessões</label>
+                </div>
+                <div class="config-row" style="display:flex; flex-direction:column; gap:4px;">
+                    <label>Lista de palavras (min 3, max 1024, uma por linha):</label>
+                    <textarea id="config-words" rows="6" style="width:100%;" placeholder="deixe vazio para usar padrão"></textarea>
+                </div>
+                <button id="btn-save-config" class="btn-small" style="width:160px;">Salvar configuração</button>
+                <button id="btn-start-match" class="btn-small" style="width:160px;">Iniciar partida</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <span>© 2026 LAN ReGartic · jogue com amigos na mesma rede</span>
+        <span class="footer-links">Jogo · Desenhos · Sobre</span>
+    </footer>
+
+    <div id="modal" class="modal" style="display:none;">
+        <div class="modal-box">
+            <button id="modal-close" class="modal-close">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="banned-overlay" class="banned-overlay" style="display:none;">
+        <div class="banned-box panel">
+            <h2>Você foi banido</h2>
+            <p>Você não pode mais entrar nesta sala.</p>
+        </div>
+    </div>
+
+    <div id="join-overlay" class="join-overlay">
+        <div class="join-window">
+            <div class="join-win-bar">
+                <span class="join-win-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Entrar no ReGartic
+                </span>
+                <span class="join-win-controls" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span>
+            </div>
+            <div class="join-body">
+                <div class="join-intro">
+                    <h2>Bem-vindo ao ReGartic</h2>
+                    <p>Escolha seu nome de exibição para esta sessão</p>
+                </div>
+                <div class="join-form">
+                    <div class="join-field">
+                        <label class="join-field-label" for="join-name">Seu nome</label>
+                        <div class="join-field-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <input id="join-name" class="join-field-input" type="text" placeholder="Seu nome" maxlength="20" />
+                        </div>
+                    </div>
+                    <div class="join-field">
+                        <label class="join-field-label" for="join-password">Senha da sala <small>se houver</small></label>
+                        <div class="join-field-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <input id="join-password" class="join-field-input" type="password" placeholder="Senha da sala (se houver)" maxlength="16" />
+                        </div>
+                    </div>
+                    <div class="join-field">
+                        <label class="join-field-label" for="join-avatar">Foto de perfil (opcional)</label>
+                        <input id="join-avatar" class="join-file-input" type="file" accept="image/*" />
+                        <div class="avatar-editor">
+                            <div class="avatar-stage">
+                                <canvas id="avatar-canvas" width="200" height="200"></canvas>
+                            </div>
+                            <div class="avatar-controls">
+                                <label>Zoom <input id="avatar-zoom" type="range" min="1" max="4" step="0.01" value="1" /></label>
+                                <label>Rotação <input id="avatar-rotate" type="range" min="0" max="360" step="1" value="0" /></label>
+                            </div>
+                            <div class="join-hint">Arraste para mover a foto</div>
+                        </div>
+                    </div>
+                    <div id="join-error" class="join-error"></div>
+                    <button id="join-submit" class="join-submit" type="button">Entrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import init from "/pkg/client.js";
+        init().catch((err) => console.error("failed to load wasm:", err));
+    </script>
+</body>
+</html>

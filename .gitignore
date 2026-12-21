@@ -1,0 +1,8 @@
+/target
+/web/pkg
+/.ignore
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+*.iml
+.DS_Store
