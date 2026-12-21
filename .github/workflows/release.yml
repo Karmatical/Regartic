@@ -48,5 +48,3 @@ jobs:
             artifacts/**/server
           draft: false
           prerelease: false
-EOF
-echo done
